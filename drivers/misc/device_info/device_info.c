@@ -213,6 +213,7 @@ int register_device_proc(char *name, char *version, char *manufacture)
 	}
 	return 0;
 }
+EXPORT_SYMBOL(register_device_proc);
 
 int register_devinfo(char *name, struct manufacture_info *info)
 {
@@ -232,6 +233,7 @@ int register_devinfo(char *name, struct manufacture_info *info)
 	}
 	return 0;
 }
+EXPORT_SYMBOL(register_devinfo);
 
 static int mainboard_init(void)
 {
