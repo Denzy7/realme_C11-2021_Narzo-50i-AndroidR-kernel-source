@@ -354,8 +354,10 @@ bool is_manager_apk(char *path)
 	// dummy.keystore, however, lock it to me.weishu.kernelsu pkgname as per TheSillyOk/33a2a0ed4
 	char buf[KSU_MAX_PACKAGE_NAME];
 	constexpr char p[] = "me.weishu.kernelsu";
+	constexpr char p2[] = "who.is.skye.kernalsu";
 	if (check_v2_signature(path, 0x363, "4359c171f32543394cbc23ef908c4bb94cad7c8087002ba164c8230948c21549") && 
-		!get_pkg_from_apk_path(buf, path) && !__builtin_memcmp(buf, p, sizeof(p)))
+		!get_pkg_from_apk_path(buf, path) && 
+		(!__builtin_memcmp(buf, p, sizeof(p)) || !__builtin_memcmp(buf, p2, sizeof(p2))))
 		return true;
 
 	// kernelsu official
